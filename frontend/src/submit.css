@@ -1,0 +1,53 @@
+/* Styles for the submit button component */
+
+.submit-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.submit-button {
+    background-color: var(--input-bg);
+    color: var(--toolbar-text);
+    border: none;
+    border-radius: 20px;
+    padding: 12px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 0 15px 0 color-mix(in srgb, var(--accent-color) 70%, transparent);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px 0 var(--toolbar-active-border);
+}
+
+/* --- Responsive Styles --- */
+
+/* For Tablets */
+@media (max-width: 1024px) {
+    .submit-container {
+        padding: 20px; /* Slightly reduce the spacing around the button */
+    }
+
+    .submit-button {
+        padding: 10px 24px;
+        font-size: 15px;
+    }
+}
+
+/* For Mobile Phones */
+@media (max-width: 768px) {
+    .submit-container {
+        padding: 16px; /* Further reduce spacing */
+    }
+
+    .submit-button {
+        padding: 10px 20px; /* Make the button smaller */
+        font-size: 14px; /* Make the text smaller */
+    }
+}

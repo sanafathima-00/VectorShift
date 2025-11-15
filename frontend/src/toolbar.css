@@ -1,0 +1,82 @@
+/* Styles for the pipeline toolbar component */
+
+.pipeline-toolbar {
+  padding: 24px;
+  border-bottom: 1px solid var(--toolbar-border);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.toolbar-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.toolbar-logo {
+  height:  40px;
+  margin-right: 5px;
+}
+
+.toolbar-heading {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  color: var(--primary-text);
+}
+
+.toolbar-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+}
+
+.draggable-node {
+  background-color: var(--input-bg);
+  color: var(--toolbar-text);
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: grab;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.draggable-node:hover {
+  color: var(--toolbar-active-text);
+  background-color: var(--toolbar-button-hover-bg);
+  box-shadow: 0 0 10px 0 var(--toolbar-active-border);
+}
+
+/* Responsive styles for tablets */
+@media (max-width: 768px) {
+  .pipeline-toolbar {
+    padding: 16px;
+  }
+
+  .toolbar-header {
+    justify-content: center;
+  }
+}
+
+/* Responsive styles for mobile phones */
+@media (max-width: 480px) {
+  .toolbar-logo {
+    height: 24px;
+  }
+
+  .toolbar-heading {
+    font-size: 20px;
+  }
+
+  .toolbar-nodes {
+    gap: 8px;
+  }
+
+  .draggable-node {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,110 @@
+/* Global styles for the application, including themes and form elements */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Light theme variables */
+:root {
+  --background: #F8FAFC;
+  --node-bg: #FFFFFF;
+  --node-border: #71aaf5;
+  --node-header-bg: #FFFFFF;
+  --primary-text: #2D3748;
+  --secondary-text: #718096;
+  --input-bg: #F0F4F8;
+  --input-border: #CBD5E0;
+  --accent-color: #6B47ED;
+  --connection-lines: #99c2f8;
+  --background-dots: #E2E8F0;
+  --toolbar-bg: #FFFFFF;
+  --toolbar-border: #E2E8F0;
+  --toolbar-text: #000000;
+  --toolbar-active-text: #FFFFFF;
+  --toolbar-active-border: #6B47ED;
+  --toolbar-button-hover-bg: #6B6BEB;
+}
+
+/* Dark theme variables */
+body.dark-theme {
+  --background: #100A17;
+  --background-glow: #4E219E;
+  --node-bg: #3D1A7A;
+  --input-bg: #5E35B1;
+  --node-header-bg: #5E35B1;
+  --node-border: #6F3EEA;
+  --primary-text: #FFFFFF;
+  --secondary-text: #AFAFAF;
+  --input-border: rgba(255, 255, 255, 0.2);
+  --toolbar-text: #ffffff;
+  --toolbar-active-text: #FFFFFF;
+  --toolbar-active-border: #7D4AFF;
+  --connection-lines: #FFFFFF;
+  --background-dots: rgba(176, 168, 200, 0.2);
+  --toolbar-button-hover-bg: rgba(78, 33, 158, 0.4);
+}
+
+/* Global body styles */
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--primary-text);
+  background-color: var(--background);
+  transition: background-color 0.3s ease, color 0.3s ease;
+
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+body.dark-theme {
+  background: linear-gradient(to right, var(--background-glow) -20%, var(--background) 50%);
+  background-attachment: fixed;
+}
+
+/* Global form and label styles */
+label {
+  color: var(--secondary-text);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+input[type="text"],
+select,
+textarea {
+  background-color: var(--input-bg);
+  color: var(--primary-text);
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  padding: 10px 15px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.2s ease;
+
+  resize: none;
+  overflow: hidden;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+/* React Flow handle styles */
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  background-color: var(--node-border);
+  border: 2px solid var(--node-bg);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body:not(.dark-theme) .react-flow__handle {
+  background-color: #FFFFFF;
+  border: 2px solid #71aaf5;
+}
